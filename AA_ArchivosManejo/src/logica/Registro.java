@@ -1,5 +1,8 @@
-package Ejemplo1.AA_ArchivosManejo.src.logica;
+package logica;
 
+/**
+ * Datos de una persona registrada.
+ */
 public class Registro {
     private int clave;
     private String nombre;
@@ -9,19 +12,11 @@ public class Registro {
     public Registro(int clave, String nombre, String apellido, int edad) {
         this.clave = clave;
         this.nombre = nombre;
-        this.apellido= apellido;
+        this.apellido = apellido;
         this.edad = edad;
     }
 
-    public String getApellido() {
-		return apellido;
-	}
-
-	public void setApellido(String apellido) {
-		this.apellido = apellido;
-	}
-
-	public int getClave() {
+    public int getClave() {
         return clave;
     }
 
@@ -37,6 +32,14 @@ public class Registro {
         this.nombre = nombre;
     }
 
+    public String getApellido() {
+        return apellido;
+    }
+
+    public void setApellido(String apellido) {
+        this.apellido = apellido;
+    }
+
     public int getEdad() {
         return edad;
     }
@@ -44,5 +47,13 @@ public class Registro {
     public void setEdad(int edad) {
         this.edad = edad;
     }
-}
 
+    public String getNombreCompleto() {
+        return nombre + " " + apellido;
+    }
+
+    @Override
+    public String toString() {
+        return "Registro{clave=" + clave + ", nombre='" + nombre + "', apellido='" + apellido + "', edad=" + edad + "}";
+    }
+}
