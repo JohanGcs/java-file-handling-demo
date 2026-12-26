@@ -1,13 +1,20 @@
-package Ejemplo1.AA_ArchivosManejo.src.gui;
+package gui;
 
-import gui.VistaRegistro;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
 public class Main {
 
     public static void main(String[] args) {
-        // Crear la ventana
-        VistaRegistro ventana = new VistaRegistro();
-        ventana.setVisible(true);
+        System.setProperty("awt.useSystemAAFontSettings", "lcd");
+        SwingUtilities.invokeLater(() -> {
+            try {
+                UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+            } catch (Exception e) {
+                // Si falla se usa el aspecto por defecto de Swing.
+            }
+            Tema.aplicarGlobal();
+            new VistaRegistro().setVisible(true);
+        });
     }
-
 }
